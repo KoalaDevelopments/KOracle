@@ -8,16 +8,16 @@
 
 #include <connectivity_plus/connectivity_plus_windows_plugin.h>
 #include <flutter_webrtc/flutter_web_r_t_c_plugin.h>
-#include <koracle_engine/koracle_engine_plugin_c_api.h>
 #include <livekit_client/live_kit_plugin.h>
+#include <koracle_engine/koracle_engine_plugin_c_api.h>
 
 void RegisterPlugins(flutter::PluginRegistry* registry) {
   ConnectivityPlusWindowsPluginRegisterWithRegistrar(
       registry->GetRegistrarForPlugin("ConnectivityPlusWindowsPlugin"));
   FlutterWebRTCPluginRegisterWithRegistrar(
       registry->GetRegistrarForPlugin("FlutterWebRTCPlugin"));
-  KoracleEnginePluginCApiRegisterWithRegistrar(
-      registry->GetRegistrarForPlugin("KoracleEnginePluginCApi"));
   LiveKitPluginRegisterWithRegistrar(
       registry->GetRegistrarForPlugin("LiveKitPlugin"));
+  KoracleEnginePluginCApiRegisterWithRegistrar(
+      registry->GetRegistrarForPlugin("KoracleEnginePluginCApi"));
 }
