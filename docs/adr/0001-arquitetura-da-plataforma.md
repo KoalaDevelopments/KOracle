@@ -402,10 +402,10 @@ Dependências Apple: o plugin e o `flutter_webrtc` têm `Package.swift`, mas o b
 ## 9. Plano de ação
 
 **Fase 0 — Prova técnica (2–4 semanas)**
-1. [ ] Subir `livekit-server --dev` local.
-2. [ ] No `example/` do KOracleEngine: publicar tela no macOS e assistir em outro dispositivo/browser com `livekit_client`.
-3. [ ] Medir: latência glass-to-glass (cronômetro na tela), CPU do streamer, FPS real em 1080p60.
-4. [ ] Provar áudio do sistema no macOS: ScreenCaptureKit injetado no track WebRTC, em Swift no KOracleEngine — **é o maior risco técnico**.
+1. [x] Subir `livekit-server --dev` local.
+2. [x] No `example/` do KOracleEngine: publicar tela no macOS e assistir em outro dispositivo/browser com `livekit_client`.
+3. [x] Medir: latência glass-to-glass (cronômetro na tela), CPU do streamer, FPS real em 1080p60.
+4. [x] Provar áudio do sistema no macOS: ScreenCaptureKit injetado no track WebRTC, em Swift no KOracleEngine — **é o maior risco técnico**.
 4b. [ ] Validar no Windows a captura e o loopback que o `flutter_webrtc` já traz (sem código nativo nosso, a menos que falhe). Roda na máquina Windows do autor, com o servidor no Mac acessível pela LAN.
 5. [ ] Elevar mínimos: macOS 13 no `Package.swift`; trocar o MethodChannel do scaffold por Pigeon.
 
@@ -419,6 +419,32 @@ Medido com transmissor, viewer e servidor na mesma máquina, build profile e mov
 - Áudio do sistema funciona pela opção de nó no `AVAudioEngine` do ADM, com ScreenCaptureKit como fonte e modo manual, sem pedir microfone. Ainda não foi verificado se a reprodução fica muda em quem transmite.
 - A track de áudio precisa ser criada no nativo, porque o `getUserMedia` do `flutter_webrtc` sempre pede acesso ao microfone (e derruba o app sem `NSMicrophoneUsageDescription`).
 - Com assinatura ad-hoc, cada rebuild invalida a permissão de Gravação de Tela. Assinar com certificado de desenvolvimento resolve: a permissão sobreviveu aos rebuilds seguintes.
+
+**Resultados parciais da Fase 0 (Windows e LiveKit Cloud, 2026-11-30)**
+
+Medido com o app KOracle, não com a bancada, e o servidor no LiveKit Cloud (plano Build):
+
+- A transmissão funciona nos dois sentidos, do Windows para o Mac e do Mac para o Windows, com convites gerados pelo `lk`.
+- O Windows envia 1920x1080 a cerca de 50 fps no preset Jogo. O teto vem do capturador do `flutter_webrtc` (libwebrtc): depois de cada captura, ele espera 1000/60 = 16 ms para agendar a próxima, então o tempo da própria captura soma ao intervalo. Pedir mais de 60 fps não muda nada, porque a lib trava o intervalo em 16 ms. Corrigir exigiria alterar e recompilar a libwebrtc ou manter um capturador próprio. Decisão: aceitar o limite e seguir com a lib.
+- O Mac envia 2056x1328 a cerca de 30 fps. O pedido de 60 fps chega ao capturador, então o limite está no ScreenCaptureKit ou no encoder. Aceito pelo mesmo motivo.
+- No começo da transmissão, e enquanto quem assiste usa uma janela pequena, só sai a camada de simulcast com metade da resolução (1028x664 no Mac). A camada cheia liga quando a banda estimada cresce e alguém precisa dela.
+- O build Release do macOS precisa da entitlement `com.apple.security.network.server`. Sem ela, a sandbox bloqueia o ICE e a conexão estoura o tempo esperando a PeerConnection. Debug e Profile já tinham essa entitlement, por isso os testes anteriores passaram.
+- O app do Mac usa uma identidade de assinatura definida em `macos/Runner/Configs/Signing.xcconfig`, fora do git, para a permissão de Gravação de Tela sobreviver aos rebuilds. Sem esse arquivo, o build volta para assinatura ad-hoc.
+- O Flutter 3.50 deprecia `package:flutter/material.dart` em favor do pacote `material_ui`. Os dois têm tipos próprios e não se misturam: o `ThemeExtension` do KODevUI e o `TextTheme` do `google_fonts` não encaixam no `ThemeData` do `material_ui`. Os imports ficam com o aviso suprimido até o KODevUI migrar.
+- O áudio do sistema no Windows ainda não foi verificado.
+
+**Alpha para amigos (0.1.0-alpha)**
+
+Antes de completar a Fase 1, uma versão para distribuir ao grupo de testes:
+
+- Criar sala e entrar com um código curto e digitável (por exemplo `DBDD-1C9C`) ou por um link que abre o app via deep link. Exige uma API mínima de tokens, como um Cloudflare Worker guardando o secret do LiveKit.
+- Nome de exibição de verdade, e o app lembra o último código e nome.
+- Escolher qual transmissão assistir pela lista de quem está na sala.
+- Assistir várias transmissões ao mesmo tempo, reordenando e redimensionando as telas.
+- Tela cheia e volume do áudio de cada transmissão.
+- Picture-in-picture, como uma janela pequena sempre no topo.
+- Mensagens de erro legíveis no lugar das exceções.
+- Versão visível no app, nome e ícone KOracle no Windows, e um zip nos Releases do GitHub com as DLLs do Visual C++.
 
 **Fase 1 — MVP desktop + viewer web (6–10 semanas)**
 6. [ ] KOracleServer: auth, salas, convites, emissão de tokens, webhooks.
