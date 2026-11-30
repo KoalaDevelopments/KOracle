@@ -5,8 +5,8 @@
 list(APPEND FLUTTER_PLUGIN_LIST
   connectivity_plus
   flutter_webrtc
-  koracle_engine
   livekit_client
+  koracle_engine
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST
