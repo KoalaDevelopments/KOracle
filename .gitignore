@@ -49,3 +49,6 @@ app.*.map.json
 
 # Local dependency paths
 pubspec_overrides.yaml
+
+# Personal macOS signing identity
+macos/Runner/Configs/Signing.xcconfig

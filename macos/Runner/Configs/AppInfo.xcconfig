@@ -12,3 +12,8 @@ PRODUCT_BUNDLE_IDENTIFIER = com.koaladevelopments.apps.koracle
 
 // The copyright displayed in application information
 PRODUCT_COPYRIGHT = Copyright © 2026 com.koaladevelopments.apps. All rights reserved.
+
+// A stable signing identity keeps the Screen Recording permission across
+// rebuilds. Set CODE_SIGN_IDENTITY and DEVELOPMENT_TEAM in Signing.xcconfig,
+// which stays out of git. Without it, the app is signed ad hoc.
+#include? "Signing.xcconfig"
