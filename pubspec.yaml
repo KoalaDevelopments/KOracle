@@ -5,16 +5,16 @@ version: 0.1.0+1
 
 environment:
   sdk: ^3.13.7
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  # Renders the Design System's IBM Plex Mono.
-  google_fonts: ^8.2.1
   kodev_ui:
     git:
       url: https://github.com/KoalaDevelopments/KODevUI.git
       ref: main
+  material_ui: ^1.12.0
   koracle_engine:
     git:
       url: https://github.com/KoalaDevelopments/KOracleEngine.git
