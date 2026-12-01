@@ -430,7 +430,7 @@ Medido com o app KOracle, não com a bancada, e o servidor no LiveKit Cloud (pla
 - No começo da transmissão, e enquanto quem assiste usa uma janela pequena, só sai a camada de simulcast com metade da resolução (1028x664 no Mac). A camada cheia liga quando a banda estimada cresce e alguém precisa dela.
 - O build Release do macOS precisa da entitlement `com.apple.security.network.server`. Sem ela, a sandbox bloqueia o ICE e a conexão estoura o tempo esperando a PeerConnection. Debug e Profile já tinham essa entitlement, por isso os testes anteriores passaram.
 - O app do Mac usa uma identidade de assinatura definida em `macos/Runner/Configs/Signing.xcconfig`, fora do git, para a permissão de Gravação de Tela sobreviver aos rebuilds. Sem esse arquivo, o build volta para assinatura ad-hoc.
-- O Flutter 3.50 deprecia `package:flutter/material.dart` em favor do pacote `material_ui`. Os dois têm tipos próprios e não se misturam: o `ThemeExtension` do KODevUI e o `TextTheme` do `google_fonts` não encaixam no `ThemeData` do `material_ui`. Os imports ficam com o aviso suprimido até o KODevUI migrar.
+- O Flutter 3.50 deprecia `package:flutter/material.dart` em favor do pacote `material_ui`. Os dois têm tipos próprios e não se misturam: o `ThemeExtension` do KODevUI e o `TextTheme` do `google_fonts` não encaixam no `ThemeData` do `material_ui`. O KODevUI e o app migraram juntos para o `material_ui`. O app tirou o `google_fonts`: o tema parte do `KODevTheme.dark`, que usa a IBM Plex Mono empacotada no KODevUI, e as licenças das fontes entram pelo `KODevFontLicenses.register()`.
 - O áudio do sistema no Windows ainda não foi verificado.
 
 **Alpha para amigos (0.1.0-alpha)**

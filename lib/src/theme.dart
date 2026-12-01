@@ -1,67 +1,15 @@
-// KODevUI still builds on Flutter's own Material, and its types don't mix with
-// package:material_ui. Move to material_ui together with KODevUI.
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kodev_ui/kodev_ui.dart';
 
-/// The app's theme, in the Design System's terms: square corners, IBM Plex Mono,
-/// no shadows. kodev_ui has no buttons or fields yet, so Material's are themed.
+/// The app's theme: the Design System's [KODevTheme.dark], with its IBM Plex
+/// Mono, buttons and snack bar, plus the fields, checkboxes and dialogs that
+/// kodev_ui doesn't theme yet.
 ThemeData koracleTheme() {
   const colors = KODevColors.dark;
-  const square = WidgetStatePropertyAll(RoundedRectangleBorder());
-  const padding = WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: KODevSpace.space6));
-  const minimumSize = WidgetStatePropertyAll(Size(48, 48));
-  final focusRing = WidgetStateProperty.resolveWith<BorderSide?>(
-    (states) => states.contains(WidgetState.focused)
-        ? BorderSide(color: colors.focusRing, width: 2)
-        : null,
-  );
   OutlineInputBorder border(Color color) =>
       OutlineInputBorder(borderRadius: BorderRadius.zero, borderSide: BorderSide(color: color));
 
-  return ThemeData(
-    brightness: Brightness.dark,
-    scaffoldBackgroundColor: colors.bg,
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: KODevPalette.primary,
-      brightness: Brightness.dark,
-      surface: colors.bg,
-    ),
-    textTheme: GoogleFonts.ibmPlexMonoTextTheme(
-      ThemeData(brightness: Brightness.dark).textTheme,
-    ).apply(bodyColor: colors.ink, displayColor: colors.ink),
-    splashFactory: NoSplash.splashFactory,
-    filledButtonTheme: FilledButtonThemeData(
-      style: ButtonStyle(
-        shape: square,
-        padding: padding,
-        minimumSize: minimumSize,
-        side: focusRing,
-        foregroundColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.disabled) ? colors.inkMuted : colors.onAccent,
-        ),
-        backgroundColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.disabled)
-              ? colors.bgRaised
-              : states.contains(WidgetState.pressed)
-              ? colors.accentPressed
-              : states.contains(WidgetState.hovered)
-              ? colors.accentHover
-              : colors.accent,
-        ),
-      ),
-    ),
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: ButtonStyle(
-        shape: square,
-        padding: padding,
-        minimumSize: minimumSize,
-        foregroundColor: WidgetStatePropertyAll(colors.ink),
-        side: WidgetStatePropertyAll(BorderSide(color: colors.borderStrong)),
-        overlayColor: WidgetStatePropertyAll(colors.bgRaised),
-      ),
-    ),
+  return KODevTheme.dark.copyWith(
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: colors.bgRaised,
@@ -83,6 +31,5 @@ ThemeData koracleTheme() {
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(side: BorderSide(color: colors.border)),
     ),
-    extensions: const [colors],
   );
 }
