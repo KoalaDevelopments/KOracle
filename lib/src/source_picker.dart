@@ -11,7 +11,10 @@ class SourcePicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = KODevColors.of(context);
-    final sorted = [...sources.where((s) => s.isScreen), ...sources.where((s) => !s.isScreen)];
+    final sorted = [
+      ...sources.where((s) => s.isScreen),
+      ...sources.where((s) => !s.isScreen),
+    ];
     return AlertDialog(
       title: const Text('O que você quer transmitir?'),
       content: SizedBox(
@@ -31,11 +34,22 @@ class SourcePicker extends StatelessWidget {
                   children: [
                     Expanded(
                       child: source.thumbnail == null
-                          ? Icon(source.isScreen ? Icons.monitor : Icons.web_asset, color: colors.inkMuted, size: 40)
-                          : Image.memory(source.thumbnail!, fit: BoxFit.contain),
+                          ? Icon(
+                              source.isScreen ? Icons.monitor : Icons.web_asset,
+                              color: colors.inkMuted,
+                              size: 40,
+                            )
+                          : Image.memory(
+                              source.thumbnail!,
+                              fit: BoxFit.contain,
+                            ),
                     ),
                     const SizedBox(height: KODevSpace.space2),
-                    Text(source.name, maxLines: 2, overflow: TextOverflow.ellipsis),
+                    Text(
+                      source.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ],
                 ),
               ),
@@ -43,7 +57,10 @@ class SourcePicker extends StatelessWidget {
         ),
       ),
       actions: [
-        OutlinedButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
+        OutlinedButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancelar'),
+        ),
       ],
     );
   }

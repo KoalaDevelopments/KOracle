@@ -7,7 +7,10 @@ void main() {
     final theme = koracleTheme();
 
     expect(theme.extension<KODevColors>(), KODevColors.dark);
-    expect(theme.textTheme.bodyMedium?.fontFamily, 'packages/${KODevType.package}/${KODevType.family}');
+    expect(
+      theme.textTheme.bodyMedium?.fontFamily,
+      'packages/${KODevType.package}/${KODevType.family}',
+    );
     expect(theme.filledButtonTheme, KODevTheme.dark.filledButtonTheme);
     expect(theme.inputDecorationTheme.fillColor, KODevColors.dark.bgRaised);
     expect(theme.dialogTheme.backgroundColor, KODevColors.dark.bg);

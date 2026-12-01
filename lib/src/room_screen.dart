@@ -38,10 +38,16 @@ class _RoomScreenState extends State<RoomScreen> {
         builder: (_) => SourcePicker(sources: sources),
       );
       if (source == null) return;
-      await _room.startShare(source, quality: _quality, captureAudio: _captureAudio);
+      await _room.startShare(
+        source,
+        quality: _quality,
+        captureAudio: _captureAudio,
+      );
       setState(() => _sharedSource = source.name);
     } catch (error) {
-      if (mounted) setState(() => _error = 'Não foi possível transmitir: $error');
+      if (mounted) {
+        setState(() => _error = 'Não foi possível transmitir: $error');
+      }
     }
   }
 
@@ -58,7 +64,8 @@ class _RoomScreenState extends State<RoomScreen> {
       if (stats.mbps case final mbps?) '${mbps.toStringAsFixed(1)} Mbps',
       if (stats.width != null) '${stats.width}x${stats.height}',
       if (stats.fps != null) '${stats.fps} fps',
-      if (stats.limit case final limit? when limit != 'none') 'limitado por $limit',
+      if (stats.limit case final limit? when limit != 'none')
+        'limitado por $limit',
       if (stats.lost case final lost? when lost > 0) '$lost pacotes perdidos',
       ?stats.codec,
     ];
@@ -70,7 +77,9 @@ class _RoomScreenState extends State<RoomScreen> {
     final colors = KODevColors.of(context);
     final text = Theme.of(context).textTheme;
     final streams = _room.streams;
-    final selected = streams.where((s) => s.owner == _selectedOwner).firstOrNull ?? streams.firstOrNull;
+    final selected =
+        streams.where((s) => s.owner == _selectedOwner).firstOrNull ??
+        streams.firstOrNull;
     final muted = text.bodySmall?.copyWith(color: colors.inkMuted);
 
     return Scaffold(
@@ -85,7 +94,9 @@ class _RoomScreenState extends State<RoomScreen> {
               Text('KOracle', style: text.titleMedium),
               const SizedBox(width: KODevSpace.space4),
               Text(
-                _room.isReconnecting ? 'Reconectando...' : '${_room.participantCount} na sala',
+                _room.isReconnecting
+                    ? 'Reconectando...'
+                    : '${_room.participantCount} na sala',
                 style: muted,
               ),
               const SizedBox(width: KODevSpace.space4),
@@ -93,7 +104,8 @@ class _RoomScreenState extends State<RoomScreen> {
                 Padding(
                   padding: const EdgeInsets.only(right: KODevSpace.space2),
                   child: OutlinedButton(
-                    onPressed: () => setState(() => _selectedOwner = stream.owner),
+                    onPressed: () =>
+                        setState(() => _selectedOwner = stream.owner),
                     child: Text(stream.owner),
                   ),
                 ),
@@ -108,7 +120,9 @@ class _RoomScreenState extends State<RoomScreen> {
                   ? KoracleStreamView(selected, key: ValueKey(selected.owner))
                   : Center(
                       child: Text(
-                        _room.isSharing ? 'Você está transmitindo.' : 'Ninguém está transmitindo ainda.',
+                        _room.isSharing
+                            ? 'Você está transmitindo.'
+                            : 'Ninguém está transmitindo ainda.',
                         style: text.bodyLarge?.copyWith(color: colors.inkMuted),
                       ),
                     ),
@@ -120,16 +134,23 @@ class _RoomScreenState extends State<RoomScreen> {
               DropdownButton<KoracleQuality>(
                 value: _quality,
                 underline: const SizedBox.shrink(),
-                onChanged: _room.isSharing ? null : (value) => setState(() => _quality = value!),
+                onChanged: _room.isSharing
+                    ? null
+                    : (value) => setState(() => _quality = value!),
                 items: [
                   for (final entry in _qualityLabels.entries)
-                    DropdownMenuItem(value: entry.key, child: Text(entry.value)),
+                    DropdownMenuItem(
+                      value: entry.key,
+                      child: Text(entry.value),
+                    ),
                 ],
               ),
               const SizedBox(width: KODevSpace.space4),
               Checkbox(
                 value: _captureAudio,
-                onChanged: _room.isSharing ? null : (value) => setState(() => _captureAudio = value!),
+                onChanged: _room.isSharing
+                    ? null
+                    : (value) => setState(() => _captureAudio = value!),
               ),
               Tooltip(
                 message: 'Vai todo o áudio do computador, inclusive uma call no Discord.',
@@ -153,16 +174,25 @@ class _RoomScreenState extends State<RoomScreen> {
             ],
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(KODevSpace.space4, 0, KODevSpace.space4, KODevSpace.space2),
+            padding: const EdgeInsets.fromLTRB(
+              KODevSpace.space4,
+              0,
+              KODevSpace.space4,
+              KODevSpace.space2,
+            ),
             child: Text(
               [
                 ?_error,
-                if (_room.sendStats case final stats?) 'Enviando: ${_describe(stats)}',
-                if (_room.receiveStats case final stats? when selected != null) 'Recebendo: ${_describe(stats)}',
+                if (_room.sendStats case final stats?)
+                  'Enviando: ${_describe(stats)}',
+                if (_room.receiveStats case final stats? when selected != null)
+                  'Recebendo: ${_describe(stats)}',
               ].join('   '),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: _error == null ? muted : text.bodySmall?.copyWith(color: colors.danger),
+              style: _error == null
+                  ? muted
+                  : text.bodySmall?.copyWith(color: colors.danger),
             ),
           ),
         ],
@@ -182,7 +212,10 @@ class _Bar extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(border: border),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: KODevSpace.space4, vertical: KODevSpace.space2),
+        padding: const EdgeInsets.symmetric(
+          horizontal: KODevSpace.space4,
+          vertical: KODevSpace.space2,
+        ),
         child: Row(children: children),
       ),
     );
