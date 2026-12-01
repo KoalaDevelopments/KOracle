@@ -1,0 +1,29 @@
+name: Bug
+description: Something in the app is broken, or a stream does not reach the other side
+labels: [bug]
+projects: [KoalaDevelopments/3]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [Windows, macOS, Both]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Steps to reproduce, who was sharing and watching (and on which system), and a screenshot or recording if visual.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version / commit and OS version
