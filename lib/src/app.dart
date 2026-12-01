@@ -29,7 +29,9 @@ class _KOracleAppState extends State<KOracleApp> {
       theme: koracleTheme(),
       home: ListenableBuilder(
         listenable: _room,
-        builder: (context, _) => _room.isConnected ? RoomScreen(room: _room) : JoinScreen(room: _room),
+        builder: (context, _) => _room.isConnected
+            ? RoomScreen(room: _room)
+            : JoinScreen(room: _room),
       ),
     );
   }

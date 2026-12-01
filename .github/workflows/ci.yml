@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Let pub read the private dependencies
+        env:
+          TOKEN: ${{ secrets.PRIVATE_DEPS_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Missing repository secret PRIVATE_DEPS_TOKEN: a fine-grained token with read access to the contents of KODevUI and KOracleEngine"
+            exit 1
+          fi
+          git config --global url."https://x-access-token:${TOKEN}@github.com/KoalaDevelopments/".insteadOf "https://github.com/KoalaDevelopments/"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart format --set-exit-if-changed lib test
+      - run: flutter analyze
+      - run: flutter test

@@ -6,8 +6,10 @@ import 'package:kodev_ui/kodev_ui.dart';
 /// kodev_ui doesn't theme yet.
 ThemeData koracleTheme() {
   const colors = KODevColors.dark;
-  OutlineInputBorder border(Color color) =>
-      OutlineInputBorder(borderRadius: BorderRadius.zero, borderSide: BorderSide(color: color));
+  OutlineInputBorder border(Color color) => OutlineInputBorder(
+    borderRadius: BorderRadius.zero,
+    borderSide: BorderSide(color: color),
+  );
 
   return KODevTheme.dark.copyWith(
     inputDecorationTheme: InputDecorationTheme(
@@ -21,7 +23,9 @@ ThemeData koracleTheme() {
     checkboxTheme: CheckboxThemeData(
       shape: const RoundedRectangleBorder(),
       fillColor: WidgetStateProperty.resolveWith(
-        (states) => states.contains(WidgetState.selected) ? colors.accent : Colors.transparent,
+        (states) => states.contains(WidgetState.selected)
+            ? colors.accent
+            : Colors.transparent,
       ),
       checkColor: WidgetStatePropertyAll(colors.onAccent),
       side: BorderSide(color: colors.borderStrong),
