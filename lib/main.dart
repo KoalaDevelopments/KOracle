@@ -3,8 +3,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:kodev_ui/kodev_ui.dart';
 
 import 'src/app.dart';
+import 'src/join/join_memory.dart';
+import 'src/join/koracle_api.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   KODevFontLicenses.register();
-  runApp(const KOracleApp());
+  runApp(
+    KOracleApp(
+      api: KoracleApi(baseUrl: Uri.parse(koracleServerUrl)),
+      memory: PreferencesJoinMemory(),
+    ),
+  );
 }

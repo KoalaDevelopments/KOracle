@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:kodev_ui/kodev_ui.dart';
 import 'package:koracle_engine/koracle_engine.dart';
@@ -11,9 +12,15 @@ const _qualityLabels = {
 };
 
 class RoomScreen extends StatefulWidget {
-  const RoomScreen({super.key, required this.room});
+  const RoomScreen({super.key, required this.room, this.code, this.inviteLink});
 
   final KoracleRoom room;
+
+  /// The room code, `XXXX-XXXX`, for friends to type.
+  final String? code;
+
+  /// The invite page for [code], to paste in a chat.
+  final String? inviteLink;
 
   @override
   State<RoomScreen> createState() => _RoomScreenState();
@@ -57,6 +64,14 @@ class _RoomScreenState extends State<RoomScreen> {
     } catch (error) {
       if (mounted) setState(() => _error = 'Não foi possível parar: $error');
     }
+  }
+
+  Future<void> _copyInvite(String link) async {
+    await Clipboard.setData(ClipboardData(text: link));
+    if (!mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('Link do convite copiado.')));
   }
 
   String _describe(KoracleStats stats) {
@@ -110,6 +125,17 @@ class _RoomScreenState extends State<RoomScreen> {
                   ),
                 ),
               const Spacer(),
+              if (widget.code case final code?) ...[
+                SelectableText(code, style: text.titleMedium),
+                const SizedBox(width: KODevSpace.space2),
+              ],
+              if (widget.inviteLink case final link?) ...[
+                OutlinedButton(
+                  onPressed: () => _copyInvite(link),
+                  child: const Text('Copiar convite'),
+                ),
+                const SizedBox(width: KODevSpace.space2),
+              ],
               OutlinedButton(onPressed: _room.leave, child: const Text('Sair')),
             ],
           ),
