@@ -15,10 +15,10 @@ jobs:
       - uses: actions/checkout@v6
       - name: Let pub read the private dependencies
         env:
-          TOKEN: ${{ secrets.PRIVATE_DEPS_TOKEN }}
+          TOKEN: ${{ secrets.KODEV_PACKAGES_TOKEN }}
         run: |
           if [ -z "$TOKEN" ]; then
-            echo "::error::Missing repository secret PRIVATE_DEPS_TOKEN: a fine-grained token with read access to the contents of KODevUI and KOracleEngine"
+            echo "::error::Missing repository secret KODEV_PACKAGES_TOKEN: a fine-grained token with read access to the contents of KODevUI and KOracleEngine"
             exit 1
           fi
           git config --global url."https://x-access-token:${TOKEN}@github.com/KoalaDevelopments/".insteadOf "https://github.com/KoalaDevelopments/"
