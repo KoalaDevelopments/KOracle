@@ -1,9 +1,14 @@
+# Base CI. Other workflows (deploy, release, ...) go in separate files.
 name: CI
 
 on:
   push:
     branches: [main]
   pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
