@@ -1,5 +1,5 @@
 name: Task
-description: Feature, UI or tooling work for the KOracle app
+description: Feature, improvement or maintenance work
 labels: [enhancement]
 projects: [KoalaDevelopments/3]
 body:
@@ -7,14 +7,14 @@ body:
     id: area
     attributes:
       label: Area
-      options: [Join and rooms, Watching streams, Sharing, Window and PiP, Release, Tooling / CI, Docs]
-    validations:
-      required: true
-  - type: dropdown
-    id: platform
-    attributes:
-      label: Platform
-      options: [Both, Windows, macOS]
+      options:
+        - Join and rooms
+        - Watching streams
+        - Sharing
+        - Window and PiP
+        - Release
+        - Tooling / CI
+        - Docs
     validations:
       required: true
   - type: textarea
@@ -27,12 +27,13 @@ body:
   - type: input
     id: reference
     attributes:
-      label: Plan reference
-      description: Step of the 0.1.0-alpha plan or section of docs/adr/0001-arquitetura-da-plataforma.md.
+      label: Reference
+      description: Step of the 0.1.0-alpha plan, section of docs/adr/0001-arquitetura-da-plataforma.md, or design link.
   - type: textarea
     id: done
     attributes:
       label: Acceptance criteria
       value: |
-        - [ ] Works on the platforms above, or the divergence is documented
+        - [ ] Behavior matches the goal and the reference
+        - [ ] Works on Windows and macOS, or the divergence is documented
         - [ ] Tests added, CI green
